@@ -1,0 +1,56 @@
+# ==============================================================================
+# Render Blueprint Specification
+# Smart Attendance & Student Analytics System
+# Docs: https://render.com/docs/blueprint-spec
+# ==============================================================================
+
+services:
+  # ----------------------------------------------------------------------------
+  # 1. FastAPI Backend (Python Web Service)
+  # ----------------------------------------------------------------------------
+  - type: web
+    name: smart-attendance-backend
+    runtime: python
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: MONGODB_DATABASE
+        value: smart_attendance
+      - key: MONGODB_URI
+        sync: false  # Paste your MongoDB Atlas URI in Render dashboard
+      - key: JWT_SECRET_KEY
+        generateValue: true  # Render auto-generates a secure 256-bit secret
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 120
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: FRONTEND_URL
+        value: "*"
+
+  # ----------------------------------------------------------------------------
+  # 2. React + Vite Frontend (Static Site)
+  # ----------------------------------------------------------------------------
+  - type: web
+    name: smart-attendance-frontend
+    runtime: static
+    region: oregon
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      # Single-Page Application (SPA) client-side rewrite rule
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false  # Set to https://smart-attendance-backend.onrender.com/api
