@@ -13,6 +13,7 @@ from app.api.routes.notifications import router as notifications_router
 from app.api.routes.reports import router as reports_router
 from app.api.routes.audit import router as audit_router
 from app.api.routes.system import router as system_router
+from app.api.routes.ml import router as ml_router
 
 api_router = APIRouter()
 
@@ -30,3 +31,4 @@ api_router.include_router(notifications_router)
 api_router.include_router(reports_router)
 api_router.include_router(audit_router)
 api_router.include_router(system_router)
+api_router.include_router(ml_router)

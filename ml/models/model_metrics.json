@@ -1,0 +1,96 @@
+{
+  "model_name": "RandomForest",
+  "cross_validation_results": {
+    "RandomForest": {
+      "f1_macro_mean": 0.9996874969482125,
+      "f1_macro_std": 0.0006250061035752097
+    },
+    "HistGradientBoosting": {
+      "f1_macro_mean": 0.9993749938964248,
+      "f1_macro_std": 0.0007654730199421784
+    },
+    "LogisticRegression": {
+      "f1_macro_mean": 0.9981249633778333,
+      "f1_macro_std": 0.0006250427264571812
+    }
+  },
+  "test_accuracy": 1.0,
+  "test_f1_macro": 1.0,
+  "test_f1_weighted": 1.0,
+  "roc_auc_ovr": 1.0,
+  "confusion_matrix": [
+    [
+      200,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      200,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      200,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      200
+    ]
+  ],
+  "classification_report": {
+    "LOW": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 200.0
+    },
+    "MEDIUM": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 200.0
+    },
+    "HIGH": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 200.0
+    },
+    "CRITICAL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 200.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 800.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 800.0
+    }
+  },
+  "feature_importances": {
+    "overall_attendance_pct": 0.3263,
+    "recent_absence_streak": 0.0541,
+    "late_arrivals_count": 0.0298,
+    "subject_min_attendance": 0.2163,
+    "subject_attendance_std": 0.0458,
+    "internal_exam_score": 0.1306,
+    "assignment_completion_rate": 0.1876,
+    "trend_slope": 0.0095
+  }
+}
