@@ -10,7 +10,7 @@ services:
   # ----------------------------------------------------------------------------
   - type: web
     name: smart-attendance-backend
-    runtime: python
+    env: python
     region: oregon
     plan: free
     rootDir: backend
@@ -40,7 +40,7 @@ services:
   # ----------------------------------------------------------------------------
   - type: web
     name: smart-attendance-frontend
-    runtime: static
+    env: static
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
@@ -50,5 +50,7 @@ services:
         source: /*
         destination: /index.html
     envVars:
+      - key: NODE_VERSION
+        value: 20.18.0  # Required for Vite 8 and Tailwind CSS v4
       - key: VITE_API_BASE_URL
         sync: false  # Set to https://smart-attendance-backend.onrender.com/api
