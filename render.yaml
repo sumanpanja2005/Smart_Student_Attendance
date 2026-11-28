@@ -44,7 +44,7 @@ services:
     name: smart-attendance-frontend
     env: static
     rootDir: frontend
-    buildCommand: npm install --legacy-peer-deps && npm run build
+    buildCommand: rm -f package-lock.json && npm install --legacy-peer-deps && npm run build
     staticPublishPath: dist
     routes:
       # Single-Page Application (SPA) client-side rewrite rule
